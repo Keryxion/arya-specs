@@ -20,7 +20,7 @@ it automatically after a denial.
 
 | Client | What the person does |
 | --- | --- |
-| Web or app with a registered browser callback | Open the Hermes authorization page, sign in and approve voice access. Return to the app through its registered callback. Use the authorization code flow with PKCE. |
+| Web or Android with a registered callback | Open the Hermes authorization page, sign in and approve voice access. Return to the app through its registered callback. Use the authorization code flow with PKCE. |
 | Device using the device grant | Open the returned verification address on a phone or computer. Enter the short user code and approve the device in **Voice devices**. Show the address and user code on the setup surface or speak them on a screenless device. |
 
 Keep **Waiting for approval** cancellable. For device authorization, follow
@@ -42,7 +42,8 @@ the connection without asking the person to sign in again.
 
 ## Connection and voice
 
-Mask stored secrets and keep them out of error messages. Distinguish edits from the active connection. Show the
+Mask stored secrets and keep them out of error messages. Distinguish edits
+from the active connection. Show the
 [confirmed names](../client.md#2-the-start-frame-send-first) once ready.
 Explain that changing the assistant or device name can change the conversation.
 

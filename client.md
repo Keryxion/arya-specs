@@ -791,7 +791,8 @@ A countdown absent from the resend is not cancelled.
 | Known/ringing, same deadline | Keep ringing. |
 | Unknown, future or within 5 s past deadline | Count/ring normally. |
 | Unknown, over 5 s past deadline | Do not ring; report ended. |
-| Remembered as ended | Do not ring; report ended. |
+| Remembered as ended, same ID and deadline | Do not ring; report ended. |
+| Same ID, different deadline | Replace the old deadline, including a remembered ending. Apply the new deadline normally. |
 
 ### Several at once
 

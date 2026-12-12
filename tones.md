@@ -7,10 +7,10 @@ in [animations.md](animations.md).
 | Tone | When | Sound |
 |---|---|---|
 | Listening | Every time the device enters listening: a timely matching `wake_grant`, wake timeout, manual Talk, a `state` of `listening`, or a return to listening after a reply | Rising pair: 523 Hz then 784 Hz, 70 ms each |
-| Thinking | Entering thinking (a `state` of `thinking`), then each repeated `thinking` frame while thinking lasts | One soft 280 ms pulse at 330 Hz |
+| Thinking | Once on [entering thinking](client.md#the-turns-state), then on each repeated `thinking` frame while thinking lasts. The first liveness frame adds no second cue. | One soft 280 ms pulse at 330 Hz |
 | Listening ended | Listening ends in silence with no request (a `quiet` frame), and the device returns to standby | Falling pair: 784 Hz then 523 Hz, 70 ms each |
 | Confirm | The assistant did what was asked and has nothing to say | One note: 1047 Hz, 70 ms |
-| Error | The assistant could not do it | Two low notes: 262 Hz, 70 ms each, 70 ms apart |
+| Error | The assistant signals failure through [the server tone tool](https://github.com/Keryxion/hermes-converse/blob/main/specs/server.md#play_tone) | Two low notes: 262 Hz, 70 ms each, 70 ms apart |
 | Approval | The assistant needs permission and is about to ask | Three rising notes: 523 Hz, 659 Hz, 784 Hz, 70 ms each |
 | Announcement | An announcement is about to be spoken | A fanfare: three quick rising notes, 523 Hz, 659 Hz, 784 Hz, 90 ms each with 30 ms of silence after each, then 1047 Hz held for 420 ms |
 
@@ -18,7 +18,7 @@ The client plays listening, thinking, and listening ended. The server renders
 confirm, error, approval, and announcement into the reply audio, so a client plays them as
 reply audio and has no code for them. Each sounds where it falls in the reply:
 after the speech before it and before the speech after it, never on top of
-either or of another tone.
+either or of another tone. An `error` frame by itself has no sound.
 
 ## Rules
 
