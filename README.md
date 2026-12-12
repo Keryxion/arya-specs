@@ -7,6 +7,7 @@ which device is answering and what happens when you interrupt.
 | To implement… | Start here |
 | --- | --- |
 | A voice client or a compatible server | [Client protocol](client.md) · [Device audio](audio.md) |
+| Sign-in without pasting credentials | [Connect to Hermes](ui/settings.md#connect-to-hermes) · [OAuth grants](client.md#sign-in-with-oauth) |
 | Diagnostics across devices | [Client tracing](client_tracing.md) |
 | Lights, meters and sounds | [Animations](animations.md) · [Tones](tones.md) |
 | App identity and visual styles | [Branding](branding.md) · [Design tokens](DESIGN.md) |
