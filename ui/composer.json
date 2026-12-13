@@ -1,0 +1,137 @@
+[
+  {
+    "name": "Ignore blank input",
+    "initial": {
+      "draft": "  \n ",
+      "microphone": "standby",
+      "ready": true
+    },
+    "action": "send",
+    "localResult": null,
+    "expected": {
+      "frames": [],
+      "draft": "  \n ",
+      "microphone": "standby"
+    }
+  },
+  {
+    "name": "Preserve offline draft",
+    "initial": {
+      "draft": "Tea?",
+      "microphone": "standby",
+      "ready": false
+    },
+    "action": "send",
+    "localResult": null,
+    "expected": {
+      "frames": [],
+      "draft": "Tea?",
+      "microphone": "standby"
+    }
+  },
+  {
+    "name": "Type while muted",
+    "initial": {
+      "draft": "  Tea?  ",
+      "microphone": "muted",
+      "ready": true
+    },
+    "action": "send",
+    "localResult": "accepted",
+    "expected": {
+      "frames": [
+        {
+          "type": "typed",
+          "text": "Tea?"
+        }
+      ],
+      "draft": "",
+      "microphone": "muted"
+    }
+  },
+  {
+    "name": "Keep open activation",
+    "initial": {
+      "draft": "One\n  two",
+      "microphone": "listening",
+      "ready": true
+    },
+    "action": "send",
+    "localResult": "accepted",
+    "expected": {
+      "frames": [
+        {
+          "type": "typed",
+          "text": "One\n  two"
+        }
+      ],
+      "draft": "",
+      "microphone": "listening"
+    }
+  },
+  {
+    "name": "Preserve failed send",
+    "initial": {
+      "draft": "Tea?",
+      "microphone": "standby",
+      "ready": true
+    },
+    "action": "send",
+    "localResult": "failed",
+    "expected": {
+      "frames": [],
+      "draft": "Tea?",
+      "microphone": "standby"
+    }
+  },
+  {
+    "name": "No automatic retry after reconnect",
+    "initial": {
+      "draft": "Tea?",
+      "microphone": "standby",
+      "ready": true
+    },
+    "action": "sendThenReconnect",
+    "localResult": "unknown",
+    "expected": {
+      "frames": [
+        {
+          "type": "typed",
+          "text": "Tea?"
+        }
+      ],
+      "draft": "Tea?",
+      "microphone": "standby"
+    }
+  },
+  {
+    "name": "Confirm IME candidate without sending",
+    "initial": {
+      "draft": "お茶",
+      "microphone": "standby",
+      "ready": true
+    },
+    "action": "confirmCandidate",
+    "localResult": null,
+    "expected": {
+      "frames": [],
+      "draft": "お茶",
+      "microphone": "standby"
+    }
+  },
+  {
+    "name": "Reopen unsent draft",
+    "initial": {
+      "draft": "Tea?",
+      "microphone": "standby",
+      "ready": true
+    },
+    "action": "collapseThenOpen",
+    "localResult": null,
+    "expected": {
+      "frames": [],
+      "draft": "Tea?",
+      "microphone": "standby"
+    }
+  }
+]
