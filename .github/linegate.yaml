@@ -1,0 +1,17 @@
+groups:
+  - name: Arya specifications
+    paths: ["**/*.md"]
+    lines: 1750
+    mermaid: null
+
+  # A custom configuration replaces Linegate's default instruction limits.
+  - name: AGENTS.md
+    paths: ["**/AGENTS.md"]
+    lines: 50
+    perFile: true
+    optional: true
+  - name: CLAUDE.md
+    paths: ["**/CLAUDE.md"]
+    lines: 1
+    perFile: true
+    optional: true
