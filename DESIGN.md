@@ -72,42 +72,24 @@ components:
 
 # Arya conversation design
 
-## Overview
-
-Keep the current voice state and the next action easy to find. Let the reader
-scan who said what, even with the sound down. These are defaults for full
-conversation screens. Use native controls and adapt sizes for text scaling,
-input method, available space and system contrast settings.
+Use native controls. Map pixels to logical units and adapt spacing to safe areas,
+hit targets, contrast preferences and [text scaling](ui/README.md#accessibility-checks).
 
 ## Colors
 
-Place light text on ink, with panels for individual turns and input.
-Mint marks the main action and the user's name. Cyan marks the assistant's
-name. Use secondary for hints, amber for permission requests and danger for
-denial or errors. Always pair color with text, shape or an icon. The
-[status indicator](animations.md#colors) and [app mark](branding.md#mark)
-have their own palettes.
+Set light text on ink. Use mint for the primary action and user label, cyan
+for the assistant label, secondary for hints, amber for approvals and danger
+for denial or errors. The [indicator](animations.md#colors) and [mark](branding.md#mark)
+have distinct palettes.
 
 ## Typography
 
-Use the platform's serif face for the title and assistant replies, and its
-system sans for user text and controls. Georgia is the desktop reference.
-Use monospaced text for displayed commands and tabular figures for time.
-Wrap long text and allow selection. Preserve space for larger accessibility
-sizes by reflowing actions onto additional rows.
-
-## Layout
-
-Use the spacing scale for gaps within controls, between turns and at the
-screen edges. Map CSS pixels to platform logical units, respecting native
-minimum hit areas. Keep the [conversation](ui/conversation.md) readable
-above the keyboard, with the header and active controls within reach.
+Use native serif for titles and replies (Georgia on desktop), system sans for
+user text and controls, monospace for commands and tabular digits for time.
+Wrap long text and allow selection.
 
 ## Components
 
-Use the message surface for both speakers, with a visible speaker label.
-Give [Talk](ui/talk-button.md) the strongest emphasis in voice mode. Keep
-the [composer](ui/composer.md) distinct from a sent message. Use a separate
-[approval](ui/approvals.md) panel so a transcript can never look actionable.
-Follow [motion and Reduce Motion](animations.md#device-adaptations) for
-the live indicator.
+Give [Talk](ui/talk-button.md) visual priority in voice mode. Label both speakers
+on message panels. Distinguish [drafts](ui/composer.md) and actionable
+[approvals](ui/approvals.md) from sent messages.

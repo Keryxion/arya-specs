@@ -2,7 +2,7 @@
 
 - Read the [index](README.md). Give each rule one home. Link to its heading
   from other specs and preserve anchors used by client and server repos.
-- Keep all Markdown together within [1,750 lines](.github/linegate.yaml).
+- Keep all Markdown together within [1,500 lines](.github/linegate.yaml).
   Linegate counts blank lines and skips fenced Mermaid blocks. Consolidate
   repeated rules before adding new ones. Keep examples readable.
 - Write observable behavior from the client's point of view. Include concrete

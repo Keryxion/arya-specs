@@ -1,31 +1,16 @@
 # Approval request
 
-An approval asks for one decision. Show a dedicated panel above the conversation
-controls. A spoken question can be answered by voice. A device without a screen
-follows the same [approval lifecycle](../client.md#approvals).
+Follow the [approval lifecycle](../client.md#approvals) on every device.
+Keep voice status visible during the question. The server supplies the [tone](../tones.md).
 
-## Presentation
-
-Show the supplied summary and the command as inert, selectable text. Wrap
-long commands or allow scrolling to inspect the whole value. Keep choices
-reachable at large type and with the keyboard open. Use the
-[choice labels](../client.md#approvals) in the order offered. Omit unknown
-choices. Never add a broader permission or select an answer by default.
-
-| Event | Visible result |
+| Event | Screen behavior |
 | --- | --- |
-| Request arrives | Show one panel for the approval ID. Announce its summary once. |
-| User chooses | Send one response for that ID and disable the choices while waiting. |
-| Resolution by voice or button, cancellation or expiry | Close the matching panel and restore focus to a relevant control. |
-| Disconnect | Retire stale controls. Only a fresh server request can make the panel actionable again. |
+| Request | Show one panel per ID above the controls. Announce the summary once. Wrap or scroll the inert, selectable summary and command. |
+| Choices | Use the offered order and known labels only. Select nothing by default. Allow taps while muted. |
+| Selection | Send one response for that ID and disable its choices while waiting. |
+| Resolution, cancellation or expiry | Remove that panel and restore focus. |
+| Disconnect | Disable stale actions until the server reissues the request. |
 
-If muted, let the person choose on screen without unmuting. Keep voice
-status visible while the question plays. The server supplies the approval
-[tone](../tones.md).
-
-## Check
-
-Offer only `once` and `deny`. Verify **Allow once** and **Deny** are the
-only choices. Double-tap Allow once, disconnect and reconnect. Verify one
-response in total. Resolve a reissued request by voice and check that no
-stale button can send another answer.
+Offer only **Allow once** and **Deny**. Double-tap Allow once and reconnect.
+Verify one response total. Answer a reissued request by voice and check that
+no stale button can respond.

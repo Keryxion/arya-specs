@@ -1,7 +1,7 @@
 groups:
   - name: Arya specifications
     paths: ["**/*.md"]
-    lines: 1750
+    lines: 1500
     mermaid: null
 
   # A custom configuration replaces Linegate's default instruction limits.

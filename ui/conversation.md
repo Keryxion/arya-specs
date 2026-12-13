@@ -1,66 +1,39 @@
 # Conversation
 
-Keep the active assistant, microphone state and controls in reach while
-the person reads earlier messages. The middle region scrolls independently.
+Pin the [status indicator](../animations.md#square-status-indicator), assistant
+and voice state. Show actual mic status even during a reply. On narrow screens
+Mute can move to the header. Keep [model choices](settings.md#model-and-reasoning)
+in More. Scroll the transcript independently of alerts and controls.
 
 ```text
-[status] Arya                  History   More
-         Standing by
----------------------------------------------
-You                                      9:41
-What is on my calendar?
-
-Arya                                     9:41
-The dentist at nine.
-Lunch with Sam.
-
-               Jump to latest
----------------------------------------------
+[status] Arya · Standing by      History   More
+----------------------------------------------
+You    What is on my calendar?            9:41
+Arya   The dentist at nine.               9:41
+       Lunch with Sam.
+                Jump to latest
+----------------------------------------------
 [approval or ringing alert, when present]
-[Mute]          [Talk]        [Write a message]
+[Mute]          [Talk]         [Write a message]
 ```
-
-## Header and actions
-
-Pin the [compact indicator](../animations.md#square-status-indicator) with
-the active assistant and a short status label. Give History and the action
-menu accessible names. Mute can move to the header on narrow screens.
-Keep [model and reasoning selection](settings.md#model-and-reasoning) in
-the menu. Keep [approvals](approvals.md) and [ringing alerts](countdowns.md)
-reachable even when the reader has scrolled away from the newest turn.
 
 | Situation | Presentation |
 | --- | --- |
-| Setup incomplete | **Set up Arya** opens [Settings](settings.md). |
-| Connecting or reconnecting | Show progress and the destination. Keep existing text readable. |
-| No messages | Invite Talk or show the active wake phrase when armed. A larger indicator can fill the empty area. |
-| Wake decided | Follow [wake decision text](../animations.md#wake-decision-text), including its expiry. |
-| Voice activity | Show listening, thinking or speaking with the actual microphone status alongside it. A muted reply can still be speaking. |
-| Failure | Give a short explanation and a recovery action such as Retry or Settings. Keep drafts and history accessible. |
+| Setup or connection | Offer **Set up Arya**. Show the destination and progress during retries. Keep text readable. |
+| Empty | Invite Talk or show the armed wake phrase. A larger indicator can fill the space. |
+| Wake decision | Follow [message and expiry rules](../animations.md#wake-decision-text). |
+| Failure | Explain the issue, offer Retry or Settings and keep drafts and history accessible. |
+| History | Distinguish read-only archives from the live conversation. Return to live to send. |
+| [New conversation](../client.md#commands) | Switch only on confirmation. Keep countdowns active. |
 
 ## Transcript
 
-Show turns in reading order with a speaker label per message. Preserve
-[transcript text and status](../client.md#user-and-assistant-transcripts).
-Append pieces to the matching reply, preserving spaces and line breaks.
-The empty closing frame adds no blank row. Label interrupted text
-**Interrupted** and explain that some prepared text may never have played.
+Label each speaker. Append [pieces](../client.md#user-and-assistant-transcripts)
+in order, preserving whitespace. Skip empty closing rows. Mark **Interrupted**
+and warn that some text may never have played.
 
-Follow incoming text while at the end. Scrolling up holds the reader's
-position through incoming pieces, keyboard changes and new turns. Offer
-**Jump to latest** until the reader returns to the end.
-
-Apply [catch-up](../client.md#catching-up) before live updates. Replace a
-partial reply with its replay. Keep archived conversations read-only and
-visually distinct from the live one. Return to the live conversation to send.
-For [New conversation](../client.md#commands), retain the old view on failure
-and switch on confirmation. Keep active countdowns.
-
-## Checks
-
-1. Scroll up during a reply. Append two pieces, then select Jump to latest.
-   The same reply appears once, with its original whitespace.
-2. Reconnect mid-reply. Partial replay replaces the old text without sound.
-   Only new live speech can play.
-3. Turn transcripts off. A voice exchange still shows status, approvals and
-   [voice controls](talk-button.md), without empty message rows.
+- Scroll up mid-reply. New pieces, turns and keyboard changes must preserve position.
+  **Jump to latest** resumes following at the end.
+- Reconnect mid-reply. [Replay](../client.md#catching-up) replaces partial text
+  once and silently, before live updates.
+- Disable transcripts. Keep status, approvals and controls without empty rows.

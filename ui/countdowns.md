@@ -1,25 +1,14 @@
 # Countdowns
 
-Show pending and ringing countdowns alongside the current voice state.
-The [countdown contract](../client.md#10-countdowns) defines the clock,
-sounds, reporting, offline behavior and deadlines.
+Show [countdowns](../client.md#10-countdowns) alongside voice state and mute.
+Use tabular digits. Announce each onset once.
 
-| State | On screen | Action |
-| --- | --- | --- |
-| Counting | Remaining time and label when supplied | Update in place when the deadline changes. |
-| Ringing | Persistent alert with each label and elapsed ringing time | Offer **Stop alarm** for one or **Stop all alarms** for several. |
-| Snoozed | Return that item to counting | Remove it from the ringing list. |
-| Ended | Remove the item | Dismiss the alert when the last ringing item ends. |
+| State | Presentation |
+| --- | --- |
+| Counting | Remaining time and optional label. Update in place on a new deadline. |
+| Ringing | Persistent alert with each label and elapsed time. Keep **Stop alarm** or **Stop all alarms** in reach. |
+| Snoozed or ended | Return snoozed items to counting. Remove ended items. Close the alert when the last alarm stops. |
 
-Use tabular digits. Announce the start of ringing once. Make the dismissal
-target easy to find even while reading earlier messages. Dismissing locally
-ends **all ringing countdowns** and leaves future ones intact. On a speaker
-use the available button or tap. Keep microphone mute visible and unchanged.
-
-## Check
-
-Set two overlapping countdowns and a later third. Disconnect before the first
-deadline. Verify both due items ring with [one sound](../client.md#several-at-once).
-Dismiss locally and reconnect. Neither rings again when replayed. The third
-keeps counting. Repeat with a server cancellation of just the first item and
-verify the second continues ringing.
+Test two overlapping alarms and a later third while offline. Expect [one sound](../client.md#several-at-once).
+Stop both ringing alarms by button or tap. Reconnect and verify only the third
+remains scheduled. Repeat with the server cancelling one alarm. The other keeps ringing.
