@@ -27,7 +27,7 @@ Hermes dashboard.
 | Client ID | Grant | Start at |
 |---|---|---|
 | `arya` | Device authorization ([RFC 8628](https://www.rfc-editor.org/rfc/rfc8628)) | `POST /v1/audio/oauth/device_authorization` |
-| `arya-web`, `arya-android` | Authorization code with PKCE `S256` ([RFC 7636](https://www.rfc-editor.org/rfc/rfc7636)) | `GET /v1/audio/oauth/authorize` |
+| `arya-web`, `arya-android`, `arya-ios`, `arya-macos` | Authorization code with PKCE `S256` ([RFC 7636](https://www.rfc-editor.org/rfc/rfc7636)) | `GET /v1/audio/oauth/authorize` |
 
 Exchange either grant's code at `POST /v1/audio/oauth/token`:
 
@@ -38,9 +38,11 @@ Exchange either grant's code at `POST /v1/audio/oauth/token`:
 - For the device grant, show or speak `user_code`, the short code the person enters, and show
   `verification_uri` as returned. Never reveal `device_code`. Codes last 15 minutes; HTTP 503
   means the server has no dashboard address.
-- Web and Android callbacks must be registered on the gateway
-  ([server settings](https://github.com/Keryxion/hermes-converse/blob/main/specs/server.md#oauth-voice-credentials)). Hosted Web uses
-  `https://arya.keryxion.dev/`; Android uses a verified App Link and the system browser.
+- Native clients use the system browser and a verified HTTPS link. Their built-in registrations
+  pair `arya-android` with `https://arya.keryxion.dev/android/callback`, `arya-ios` with
+  `https://arya.keryxion.dev/ios/callback`, and `arya-macos` with
+  `https://arya.keryxion.dev/macos/callback`. Match the callback exactly for the requesting client.
+  Hosted Web uses the gateway-registered callback `https://arya.keryxion.dev/`.
 - Verify the callback's `state`, and that `iss` is the chosen gateway's origin, before
   exchanging the code; then remove the callback parameters from browser history.
 - Exchange without cookies. The Web origin, or `https://localhost` for a Capacitor WebView,
