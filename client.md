@@ -148,7 +148,7 @@ Controls are JSON text objects with a `type`:
 | `{"type":"command","name":"new"}` | Run a gateway command. |
 | `{"type":"typed","text":"What is on my calendar?"}` | Submit a typed user message (below). |
 | `{"type":"say","text":"Help is available."}` | Speak fixed text, at most 400 characters: `thinking`, `speaking` + audio, `turn_done` with `standby`; no agent, history, transcript, or replay. |
-| `{"type":"controls","muted":false,"volume":0.4}` | Report mute and playback volume (section 12). |
+| `{"type":"controls","muted":false,"volume":0.4}` | Report microphone mute and playback volume (section 12). |
 | `{"type":"approval_response","approval_id":"...","choice":"once"}` | Answer a screen approval (section 4). |
 
 Close the socket to end the connection. A running turn finishes in the
@@ -380,7 +380,7 @@ stateDiagram-v2
     thinking --> ending: turn_done (also after error/interrupted)
     speaking --> ending: turn_done + drain/discard
     ending --> listening: microphone listening
-    ending --> [*]: standby
+    ending --> [*]: standby or muted
 ```
 
 Send a client `state` whenever the displayed state changes, using the turn's ID
@@ -467,47 +467,57 @@ with the same ID. Screenless clients need no box but follow the same limits.
 ```
 
 `next_action` is optional: `listen` or `standby`; unknown values act as
-absent. Microphone states are separate from voice/playback:
+absent. The microphone has three states, separate from voice/playback:
 
 ```mermaid
 stateDiagram-v2
-    state "Standby (local wake detection unless muted)" as standby
+    state "Standby (local wake detection)" as standby
     state "Listening (activation open)" as listening
+    state "Muted (no capture or wake detection)" as muted
     state "Buffering wake claim" as buffering
     [*] --> standby
     standby --> buffering: local wake / send claim
     buffering --> listening: matching grant before 1000 ms or timeout / flush once
-    buffering --> standby: timely denial, mute or abandon / discard buffer
-    standby --> listening: manual Talk, or next_action listen unless muted
+    buffering --> standby: timely denial or abandon / discard buffer
+    standby --> listening: manual Talk or next_action listen
     listening --> standby: quiet threshold, Stop listening, next_action standby
+    listening --> muted: local mute, controls muted true
+    standby --> muted: mute
+    buffering --> muted: mute / abandon claim
+    muted --> standby: local unmute or controls muted false
 ```
 
-Mute turns the wake word off and nothing else. Talk, tapped or held, works the
-same while muted and leaves mute on. Muted standby releases the microphone, and
-only the person's own Talk opens it. Muting or unmuting during an exchange
-leaves that exchange alone; Stop listening ends it. Standby has no upstream
+Muted Talk does nothing; unmuting always enters standby. Standby has no upstream
 audio except optional temporary barge-in transport during outbound replies
-(section 9). Held Talk governs capture until release;
-defer other turn endings until release.
+(section 9). Held Talk governs capture until release, over everything except mute;
+defer other turn endings until release. A muted device reports `standby` in `state`.
+
+**Mute in apps.** The mute rules in these specs describe speakers, whose mute
+turns the microphone off. In desktop and phone apps, Mute turns off only the wake
+word: Talk, tapped or held, works the same and leaves mute on. Muting during an
+exchange leaves it open, and it then follows the Listening column, tones and
+indicators. Muted standby releases the microphone and follows the Muted column;
+only the person's own Talk opens it. The `controls` frame is the same.
 
 Apply endings against the microphone state **when applied**:
 
-| Ending | Listening, muted or not | Standby | Standby, muted |
+| Ending | Listening | Standby | Muted |
 |---|---|---|---|
-| No action, or error | Stay listening | Stay standby | Stay standby |
-| `listen` | Stay listening | Open activation | Stay standby |
-| `standby` | Standby | Stay standby | Stay standby |
-| Interruption after this device's cancel/new-session command | Stay listening | Stay standby | Stay standby |
-| Interruption without either local action (speech) | Continue listening | Open activation | Stay standby |
+| No action, or error | Stay listening | Stay standby | Stay muted |
+| `listen` | Stay listening | Open activation | Stay muted |
+| `standby` | Standby | Stay standby | Stay muted |
+| Interruption after this device's cancel/new-session command | Stay listening | Stay standby | Stay muted |
+| Interruption without either local action (speech) | Continue listening | Open activation | Stay muted |
 
-Apply endings after drain/discard, then report state. No turn ending changes mute.
+Muting applies immediately; reply playback continues. Apply endings after
+drain/discard, then report state. Mute ends the exchange; no turn ending unmutes.
 A Stop control sends cancel and then enters standby. Stop listening instead
 commits captured speech, enters standby, and allows the reply to finish; label
 it distinctly. Cancel alone, including a client timeout, preserves microphone state.
 
-Stop listening flushes captured audio then sends `endpointing.commit: true`.
-For Opus, finish the partial packet and flush delay before commit. Muting and
-backgrounding do not commit.
+Muting while listening flushes captured audio then sends `endpointing.commit: true`.
+For Opus, finish the partial packet and flush delay before commit. Muting in
+standby/during a reply and backgrounding do not commit. Never replay muted audio.
 
 Failed/interrupted endings omit `next_action`. Before an ending is applied, a
 second `turn_done` after interruption/error replaces the first and drops pending
@@ -863,7 +873,7 @@ allow reset. Unknown with an empty list offers none.
 
 ## 12. Mute and volume
 
-The device owns mute (wake word off) and playback volume. Report after every ready
+The device owns microphone mute and playback volume. Report after every ready
 and every change, including server-requested changes:
 
 ```json
