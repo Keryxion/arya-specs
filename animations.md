@@ -33,7 +33,7 @@ motion at either size; [device adaptations](#device-adaptations) define geometry
 
 Orange travel means thinking; faults pulse and never rotate. Idle/standby motion
 stays small and slow. Real level meters show reply audio while speaking;
-otherwise unmuted microphone capture, including standby/thinking. Stopped or
+otherwise microphone capture, including standby/thinking. Stopped or
 unavailable capture shows no microphone activity. Meter motion neither changes
 voice state nor implies upstream transport.
 
@@ -106,8 +106,8 @@ active indication.
 
 | Indication | Presentation |
 |---|---|
-| Mute | Steady red, softer than fault red; microphone-off label where possible. No green listening or input meter; reply playback may continue. |
-| Unmute | Remove mute red when microphone becomes available; show current state. |
+| Mute | Steady red, softer than fault red; wake-word-off label where possible. Talk still shows green listening and its input meter beside the mute mark. |
+| Unmute | Remove mute red when the wake word is armed; show current state. |
 | Volume | Neutral proportional bar for 1.5 s after every adjustment, even unchanged. Separate assistant volume uses speaking blue. |
 | Fault while muted | Fault text/symbol/pulse plus the mute indication. |
 | Countdown ringing | Persistent device alert style alongside voice state, distinct from listening, until stopped. |
@@ -116,7 +116,8 @@ Mute uses a red display badge or steady ring/strip segment; remaining area can
 show thinking, reply level, or volume. Fault replaces the main area immediately,
 including during volume, retaining the mute marker.
 
-On a single LED mute owns the pixel, with a fault pulse for faults. While volume
+On a single LED mute owns the pixel in standby, with a fault pulse for faults;
+during an exchange show the voice state. While volume
 has priority, show neutral brightness proportional to volume. State changes
 under volume are revealed when its 1.5 s timer ends. On Pyramid, both display
 and side LEDs keep volume visible for that interval.
@@ -134,8 +135,8 @@ Use a central orb with rounded vertical bars tallest toward the middle, soft
 glow, and surrounding rings. Bars and background retain state color; bar height
 shows real level. Speaking uses audio actually playing, including its local
 tail and silence between words, never packet arrival or queued audio. Otherwise
-use unmuted microphone capture. Thinking keeps its chase around the microphone
-meter. Mute stops microphone movement immediately, allowing reply metering.
+use microphone capture. Thinking keeps its chase around the microphone
+meter. Muted standby has no microphone movement.
 
 In silence keep a small stationary bar pattern. A subtle slow orb/glow breath
 may show life, subordinate to state motion; never simulate audio or turn steady
