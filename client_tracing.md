@@ -14,7 +14,7 @@ Record a span or event for each wake claim sent and each turn, with these attrib
 | Wake claim | `device_name`, `session.id`, `claim_id`, `wake_word`, `wake.outcome` |
 | Turn | `device_name`, `session.id`, `turn_id`, and the `claim_id` of the wake that started the exchange, if one did. An exchange runs from a granted or timed-out wake until the device next returns to standby. |
 | Local detection | Include `arya.wake.model.sha256` and `arya.wake.confidence` from the [wake request](client.md#wake-request-and-decision-frames) on its wake record when available. Omit both on simulated wakes. |
-| Missed wake word (optional) | A `wake.detector` span, never on the wire: `wake.observation` (`candidate_sample` or `near_miss` for a score of at least 40/255 under the cutoff; `loud_sound` for a sound of a wake word's length that scored lower), `wake.average` and `wake.raw` (0–255), `wake.cutoff`, `wake.model_sha256`, and `wake.peak_dbfs` and `wake.room_dbfs` when measured. Rate limit it. |
+| Missed wake word (optional) | A `wake.detector` span, never on the wire: `device_name` or a per-installation `service.instance.id` on the resource, `wake.observation` (`candidate_sample` or `near_miss` for a score of at least 40/255 under the cutoff; `loud_sound` for a sound of a wake word's length that scored lower), `wake.average` and `wake.raw` (0–255), `wake.cutoff`, `wake.model_sha256`, and `wake.peak_dbfs` and `wake.room_dbfs` when measured. Rate limit it. |
 | Playback | `turn_id`, when the first reply audio played, when the last did, and when the state left `speaking` |
 
 For a client that displays assistant reply status, record status changes so a
