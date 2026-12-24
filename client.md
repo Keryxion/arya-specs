@@ -487,17 +487,12 @@ stateDiagram-v2
     muted --> standby: local unmute or controls muted false
 ```
 
-Muted Talk does nothing; unmuting always enters standby. Standby has no upstream
+Mute turns off always listening on every client. A client with a clear Talk
+control may allow Talk while muted, returning to muted afterwards. Unmuting
+always enters standby. Standby has no upstream
 audio except optional temporary barge-in transport during outbound replies
 (section 9). Held Talk governs capture until release, over everything except mute;
 defer other turn endings until release. A muted device reports `standby` in `state`.
-
-**Mute in apps.** The mute rules in these specs describe speakers, whose mute
-turns the microphone off. In desktop and phone apps, Mute turns off only the wake
-word: Talk, tapped or held, works the same and leaves mute on. Muting during an
-exchange leaves it open, and it then follows the Listening column, tones and
-indicators. Muted standby releases the microphone and follows the Muted column;
-only the person's own Talk opens it. The `controls` frame is the same.
 
 Apply endings against the microphone state **when applied**:
 

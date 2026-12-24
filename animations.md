@@ -106,7 +106,7 @@ active indication.
 
 | Indication | Presentation |
 |---|---|
-| Mute | Steady red, softer than fault red; microphone-off label where possible. No green listening or input meter; reply playback may continue. |
+| Mute | Steady red, softer than fault red; microphone-off label where possible. No green listening or input meter unless Talk is active; reply playback may continue. |
 | Unmute | Remove mute red when microphone becomes available; show current state. |
 | Volume | Neutral proportional bar for 1.5 s after every adjustment, even unchanged. Separate assistant volume uses speaking blue. |
 | Fault while muted | Fault text/symbol/pulse plus the mute indication. |
