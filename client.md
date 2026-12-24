@@ -487,7 +487,9 @@ stateDiagram-v2
     muted --> standby: local unmute or controls muted false
 ```
 
-Muted Talk does nothing; unmuting always enters standby. Standby has no upstream
+Mute turns off always listening on every client. A client with a clear Talk
+control may allow Talk while muted, returning to muted afterwards. Unmuting
+always enters standby. Standby has no upstream
 audio except optional temporary barge-in transport during outbound replies
 (section 9). Held Talk governs capture until release, over everything except mute;
 defer other turn endings until release. A muted device reports `standby` in `state`.
